@@ -4,6 +4,7 @@
 
 import { useMemo } from 'react';
 import { escapeHtml, highlightJson } from '../../utils/jsonHighlight';
+import { isJsonContentType } from '../../utils/contentType';
 
 interface ResponseBodyProps {
   body: string;
@@ -12,7 +13,7 @@ interface ResponseBodyProps {
 }
 
 export function ResponseBody({ body, contentType, wordWrap }: ResponseBodyProps) {
-  const isJson = contentType.includes('application/json');
+  const isJson = isJsonContentType(contentType);
 
   const formattedBody = useMemo(() => {
     if (isJson) {
