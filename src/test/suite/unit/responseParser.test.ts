@@ -156,6 +156,21 @@ Content-Type: application/json
 
 			expect(formatted).to.equal(body); // Returns original
 		});
+
+		it('should pretty-print vendor/suffix JSON media types', () => {
+			const body = '{"name":"John","age":30}';
+
+			expect(parser.formatBody(body, 'application/vnd.api+json')).to.include('\n');
+			expect(parser.formatBody(body, 'application/vnd.github+json')).to.include('\n');
+			expect(parser.formatBody(body, 'application/ld+json')).to.include('\n');
+		});
+
+		it('should pretty-print JSON with charset/params in content type', () => {
+			const body = '{"name":"John"}';
+			const formatted = parser.formatBody(body, 'application/json; charset=utf-8');
+
+			expect(formatted).to.include('\n');
+		});
 	});
 
 	describe('getStatusText()', () => {

@@ -116,7 +116,7 @@
     {
       "id": "env_local",
       "name": "Local Development",
-      "isActive": true,
+      "isActive": false,
       "variables": [
         {
           "key": "baseUrl",
@@ -202,5 +202,5 @@
     }
   ],
   "createdAt": 1738677600000,
-  "updatedAt": 1778953422455
+  "updatedAt": 1781153377002
 }

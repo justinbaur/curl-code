@@ -151,10 +151,24 @@ describe('ResponseBody', () => {
 
 		it('should handle uppercase content type', () => {
 			const json = '{"status":"ok"}';
-			render(<ResponseBody body={json} contentType="APPLICATION/JSON" wordWrap={false} />);
+			const { container } = render(<ResponseBody body={json} contentType="APPLICATION/JSON" wordWrap={false} />);
 
-			// Should not format because check is case-sensitive
-			expect(screen.getByText(json)).toBeInTheDocument();
+			// Content-Type matching is case-insensitive per HTTP spec
+			const expected = JSON.stringify({ status: 'ok' }, null, 2);
+			const pre = container.querySelector('pre');
+			expect(pre?.textContent).toBe(expected);
+		});
+
+		it('should format vendor/suffix JSON media types (e.g. application/vnd.api+json)', () => {
+			const json = '{"data":{"type":"users","id":"1"}}';
+			const expected = JSON.stringify({ data: { type: 'users', id: '1' } }, null, 2);
+
+			for (const contentType of ['application/vnd.api+json', 'application/vnd.github+json', 'application/ld+json']) {
+				const { container, unmount } = render(<ResponseBody body={json} contentType={contentType} wordWrap={false} />);
+				const pre = container.querySelector('pre');
+				expect(pre?.textContent).toBe(expected);
+				unmount();
+			}
 		});
 	});
 

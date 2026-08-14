@@ -1,5 +1,4 @@
 import * as path from 'path';
-import * as fs from 'fs';
 import { runTests, downloadAndUnzipVSCode } from '@vscode/test-electron';
 
 async function main() {
@@ -15,14 +14,9 @@ async function main() {
 		// Download VS Code if needed
 		const vscodeExecutablePath = await downloadAndUnzipVSCode();
 
-		// Use the CLI wrapper instead of the Electron binary directly
-		// The downloaded structure has: code (Electron binary) and bin/code (CLI wrapper)
-		const binCodePath = path.join(path.dirname(vscodeExecutablePath), 'bin', 'code');
-		const executableToUse = fs.existsSync(binCodePath) ? binCodePath : vscodeExecutablePath;
-
 		// Download VS Code, unzip it and run the integration test
 		await runTests({
-			vscodeExecutablePath: executableToUse,
+			vscodeExecutablePath,
 			extensionDevelopmentPath,
 			extensionTestsPath,
 			// Disable all extensions except the one being tested

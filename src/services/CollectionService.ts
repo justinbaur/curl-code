@@ -189,9 +189,11 @@ export class CollectionService {
     private isValidSourcePath(sourcePath: string): boolean {
         if (!path.isAbsolute(sourcePath)) return false;
         if (!sourcePath.endsWith('.json')) return false;
-        // Reject paths with traversal sequences
-        const normalized = path.resolve(sourcePath);
-        if (normalized !== sourcePath) return false;
+        // Reject paths with traversal sequences. Split on both separators
+        // (rather than diffing against path.resolve) so this doesn't depend
+        // on the current drive/CWD or on which slash style the path uses.
+        const segments = sourcePath.split(/[\\/]+/);
+        if (segments.includes('..')) return false;
         return true;
     }
 

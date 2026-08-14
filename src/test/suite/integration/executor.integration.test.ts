@@ -680,7 +680,9 @@ describe('CurlExecutor Integration', () => {
 			expect(command).to.include('curl');
 			expect(command).to.include('--request POST');
 			expect(command).to.include('--data');
-			expect(command).to.include('{"name":"John"}');
+			// On Windows, embedded double quotes are backslash-escaped for CMD
+			// (e.g. {\"name\":\"John\"}) so allow for optional escaping.
+			expect(command).to.match(/\{\\?"name\\?":\\?"John\\?"\}/);
 		});
 
 		it('should build command with headers', () => {

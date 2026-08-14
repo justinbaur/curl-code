@@ -4,6 +4,15 @@
 
 import type { HttpResponse } from '../types/request';
 
+/**
+ * Matches application/json as well as vendor/suffix JSON media types
+ * like application/vnd.api+json or application/ld+json.
+ */
+export function isJsonContentType(contentType: string): boolean {
+    const mediaType = contentType.split(';')[0].trim().toLowerCase();
+    return mediaType === 'application/json' || mediaType.endsWith('+json');
+}
+
 export class ResponseParser {
     /**
      * Parse cURL stdout output into an HttpResponse object
@@ -101,7 +110,7 @@ export class ResponseParser {
      * Format response body based on content type
      */
     formatBody(body: string, contentType: string): string {
-        if (contentType.includes('application/json')) {
+        if (isJsonContentType(contentType)) {
             try {
                 const parsed = JSON.parse(body);
                 return JSON.stringify(parsed, null, 2);
