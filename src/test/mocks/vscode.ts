@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { EventEmitter } from 'events';
+import * as path from 'path';
 
 /**
  * Mock VS Code Extension Context
@@ -26,16 +27,19 @@ export class MockExtensionContext {
 		this.globalState = new MockMemento() as any;
 		this.globalState.setKeysForSync = () => {};
 		this.secrets = new MockSecretStorage();
-		this.extensionPath = '/mock/extension/path';
-		this.globalStoragePath = '/mock/global/storage';
-		this.globalStorageUri = { fsPath: '/mock/global/storage', toString: () => 'file:///mock/global/storage' };
-		this.storageUri = { fsPath: '/mock/storage', toString: () => 'file:///mock/storage' };
-		this.logPath = '/mock/log/path';
-		this.logUri = { fsPath: '/mock/log/path', toString: () => 'file:///mock/log/path' };
+		// Build fsPaths with path.join so separators match what the real
+		// vscode.Uri#fsPath (and any path.join() done on it) would produce
+		// on the current platform, instead of hardcoding POSIX slashes.
+		this.extensionPath = path.join(path.sep, 'mock', 'extension', 'path');
+		this.globalStoragePath = path.join(path.sep, 'mock', 'global', 'storage');
+		this.globalStorageUri = { fsPath: this.globalStoragePath, toString: () => 'file:///mock/global/storage' };
+		this.storageUri = { fsPath: path.join(path.sep, 'mock', 'storage'), toString: () => 'file:///mock/storage' };
+		this.logPath = path.join(path.sep, 'mock', 'log', 'path');
+		this.logUri = { fsPath: this.logPath, toString: () => 'file:///mock/log/path' };
 	}
 
 	asAbsolutePath(relativePath: string): string {
-		return `${this.extensionPath}/${relativePath}`;
+		return path.join(this.extensionPath, relativePath);
 	}
 }
 
