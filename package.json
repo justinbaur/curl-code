@@ -2,7 +2,7 @@
   "name": "curl-code",
   "displayName": "curl-code",
   "description": "HTTP client using cURL backend for VS Code",
-  "version": "0.5.12",
+  "version": "0.5.13",
   "publisher": "JustinBaur",
   "license": "MIT",
   "private": true,
@@ -52,8 +52,15 @@
     "deploy": "vsce publish"
   },
   "overrides": {
-    "serialize-javascript": "7.0.5",
-    "diff": "8.0.3"
+    "serialize-javascript": "7.1.5",
+    "diff": "8.0.3",
+    "glob": "14.0.9",
+    "minimatch": "11.0.21",
+    "css-select": "7.0.0",
+    "css-what": "8.1.0",
+    "parse5": "8.1.1",
+    "parse5-htmlparser2-tree-adapter": "8.0.2",
+    "parse5-parser-stream": "8.1.1"
   },
   "devDependencies": {
     "@types/chai": "5.2.3",
@@ -62,13 +69,13 @@
     "@types/sinon": "21.0.1",
     "@types/source-map-support": "0.5.10",
     "@types/vscode": "1.108.0",
-    "@typescript-eslint/eslint-plugin": "8.65.0",
-    "@typescript-eslint/parser": "8.65.0",
+    "@typescript-eslint/eslint-plugin": "8.77.0",
+    "@typescript-eslint/parser": "8.77.0",
     "@vscode/test-electron": "3.1.0",
     "@vscode/vsce": "3.9.2",
     "c8": "12.0.0",
     "chai": "6.2.2",
-    "eslint": "10.8.0",
+    "eslint": "10.17.0",
     "mocha": "11.7.6",
     "sinon": "22.1.0",
     "source-map-support": "0.5.21",
