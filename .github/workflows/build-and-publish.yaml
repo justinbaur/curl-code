@@ -21,11 +21,14 @@ jobs:
       matrix:
         os: [macos-latest, ubuntu-latest, windows-2025-vs2026]
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      id-token: write    
     steps:
     - name: Checkout
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
     - name: Install Node.js
-      uses: actions/setup-node@v6
+      uses: actions/setup-node@v7
       with:
         node-version-file: '.nvmrc'
     - name: Install curl (Linux)
@@ -74,5 +77,3 @@ jobs:
     - name: Publish
       if: success() && github.event_name == 'release' && matrix.os == 'ubuntu-latest'
       run: npm run deploy
-      env:
-        VSCE_PAT: ${{ secrets.VSCE_PAT }}
